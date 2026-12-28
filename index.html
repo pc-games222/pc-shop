@@ -6,241 +6,60 @@
   <title>Создать ПК</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #12121c;
-      color: #fff;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    /* Фон с ПК и подсветкой + затемнение */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: url("https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1920&q=80");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      filter: brightness(0.35) saturate(1.2);
-      z-index: -2;
-    }
-
-    /* Дополнительное затемнение поверх картинки */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 10, 20, 0.55);
-      z-index: -1;
-    }
-
-    header {
-      background: rgba(28, 28, 46, 0.85);
-      padding: 20px;
-      text-align: center;
-      border-bottom: 1px solid #2e2e45;
-      backdrop-filter: blur(6px);
-    }
-
+    body { font-family: Arial, sans-serif; background: #12121c; color: #fff; min-height: 100vh; display: flex; flex-direction: column; position: relative; }
+    body::before { content: ""; position: fixed; inset: 0; background-image: url("https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1920&q=80"); background-size: cover; background-position: center; background-repeat: no-repeat; filter: brightness(0.35) saturate(1.2); z-index: -2; }
+    body::after { content: ""; position: fixed; inset: 0; background: rgba(10, 10, 20, 0.55); z-index: -1; }
+    header { background: rgba(28, 28, 46, 0.85); padding: 20px; text-align: center; border-bottom: 1px solid #2e2e45; backdrop-filter: blur(6px); }
     header h1 { font-size: 26px; }
     header p { color: #9a9ab5; margin-top: 6px; }
-
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 30px 20px;
-    }
-
-    .create-btn {
-      width: min(80vmin, 520px);
-      aspect-ratio: 1 / 1;
-      background: rgba(28, 28, 46, 0.9);
-      border: 2px solid #6c5ce7;
-      border-radius: 24px;
-      color: #fff;
-      font-size: clamp(22px, 5vmin, 40px);
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-      backdrop-filter: blur(4px);
-    }
-
-    .create-btn:hover {
-      transform: translateY(-6px) scale(1.02);
-      background: rgba(36, 36, 58, 0.95);
-      box-shadow: 0 12px 40px rgba(108, 92, 231, 0.55);
-    }
-
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 30px 20px; }
+    .create-btn { width: min(80vmin, 520px); aspect-ratio: 1 / 1; background: rgba(28, 28, 46, 0.9); border: 2px solid #6c5ce7; border-radius: 24px; color: #fff; font-size: clamp(22px, 5vmin, 40px); font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; transition: transform 0.2s, box-shadow 0.2s, background 0.2s; backdrop-filter: blur(4px); }
+    .create-btn:hover { transform: translateY(-6px) scale(1.02); background: rgba(36, 36, 58, 0.95); box-shadow: 0 12px 40px rgba(108, 92, 231, 0.55); }
     .create-btn .icon { font-size: clamp(48px, 12vmin, 96px); }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #9a9ab5;
-      font-size: 13px;
-      background: rgba(28, 28, 46, 0.6);
-      backdrop-filter: blur(6px);
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 20px;
-      backdrop-filter: blur(4px);
-    }
-
+    footer { text-align: center; padding: 20px; color: #9a9ab5; font-size: 13px; background: rgba(28, 28, 46, 0.6); backdrop-filter: blur(6px); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); align-items: center; justify-content: center; z-index: 100; padding: 20px; backdrop-filter: blur(4px); }
     .modal.active { display: flex; }
-
-    .modal-content {
-      background: rgba(28, 28, 46, 0.96);
-      border: 1px solid #2e2e45;
-      border-radius: 16px;
-      padding: 24px;
-      width: 100%;
-      max-width: 600px;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-    }
-
+    .modal-content { background: rgba(28, 28, 46, 0.96); border: 1px solid #2e2e45; border-radius: 16px; padding: 24px; width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
     .modal-content h2 { margin-bottom: 18px; font-size: 22px; }
-
     .part-group { margin-bottom: 18px; }
-
-    .part-group label {
-      display: block;
-      font-size: 14px;
-      color: #9a9ab5;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 12px;
-      background: rgba(18, 18, 28, 0.9);
-      border: 1px solid #2e2e45;
-      border-radius: 8px 8px 0 0;
-      color: #fff;
-      font-size: 15px;
-      font-family: inherit;
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: #6c5ce7;
-    }
-
-    .parts-list {
-      max-height: 180px;
-      overflow-y: auto;
-      border: 1px solid #2e2e45;
-      border-top: none;
-      border-radius: 0 0 8px 8px;
-      background: rgba(18, 18, 28, 0.9);
-    }
-
-    .part-item {
-      padding: 10px 12px;
-      cursor: pointer;
-      font-size: 14px;
-      border-bottom: 1px solid #1e1e2f;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
+    .part-group label { display: block; font-size: 14px; color: #9a9ab5; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .search-input { width: 100%; padding: 10px 12px; background: rgba(18, 18, 28, 0.9); border: 1px solid #2e2e45; border-radius: 8px 8px 0 0; color: #fff; font-size: 15px; font-family: inherit; }
+    .search-input:focus { outline: none; border-color: #6c5ce7; }
+    .parts-list { max-height: 180px; overflow-y: auto; border: 1px solid #2e2e45; border-top: none; border-radius: 0 0 8px 8px; background: rgba(18, 18, 28, 0.9); }
+    .part-item { padding: 10px 12px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #1e1e2f; display: flex; justify-content: space-between; gap: 10px; }
     .part-item:hover { background: rgba(36, 36, 58, 0.9); }
     .part-item.selected { background: #6c5ce7; }
     .part-item .price { color: #9a9ab5; white-space: nowrap; }
     .part-item.selected .price { color: #fff; }
-
-    .error-text {
-      color: #ff4d4d;
-      font-size: 14px;
-      font-weight: bold;
-      text-align: center;
-      margin: 12px 0;
-      display: none;
-    }
-
+    .error-text { color: #ff4d4d; font-size: 14px; font-weight: bold; text-align: center; margin: 12px 0; display: none; }
     .error-text.active { display: block; }
-
-    .total-box {
-      background: rgba(18, 18, 28, 0.9);
-      border: 1px solid #2e2e45;
-      border-radius: 8px;
-      padding: 14px;
-      text-align: right;
-      font-size: 20px;
-      font-weight: bold;
-      color: #6c5ce7;
-      margin: 18px 0;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    .modal-actions button {
-      flex: 1;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      font-size: 15px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
+    .total-box { background: rgba(18, 18, 28, 0.9); border: 1px solid #2e2e45; border-radius: 8px; padding: 14px; text-align: right; font-size: 20px; font-weight: bold; color: #6c5ce7; margin: 18px 0; }
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; font-family: inherit; }
     .btn-primary { background: #6c5ce7; color: #fff; }
     .btn-primary:hover { background: #5a4bd4; }
-
     .btn-secondary { background: #2e2e45; color: #fff; }
     .btn-secondary:hover { background: #3a3a55; }
   </style>
 </head>
 <body>
-
   <header>
     <h1>🖥 Собери свой ПК</h1>
     <p>Нажми на кнопку и выбери комплектующие</p>
   </header>
-
   <main>
     <button class="create-btn" onclick="openBuilder()">
       <span class="icon">🛠</span>
       <span>Создать ПК</span>
     </button>
   </main>
-
   <footer>© 2025 Сборка ПК. Все права защищены.</footer>
 
   <div class="modal" id="builderModal">
     <div class="modal-content">
       <h2>Выбери комплектующие</h2>
       <div id="groups"></div>
-
       <div class="error-text" id="error-text"></div>
-
       <div class="total-box" id="total">Итого: 0 ₽</div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeBuilder()">Отмена</button>
@@ -250,130 +69,489 @@
   </div>
 
   <script>
+    // База ~450 моделей. Поиск по названию/бренду работает по подстроке.
     const PARTS = {
       cpu: {
         title: "Процессор",
         items: [
-          { name: "Intel Celeron G5905", price: 4000 },
-          { name: "Intel Pentium Gold G7400", price: 7000 },
-          { name: "Intel Core i3-12100F", price: 8500 },
-          { name: "Intel Core i5-12400F", price: 13000 },
-          { name: "Intel Core i5-13600KF", price: 25000 },
-          { name: "Intel Core i7-13700K", price: 42000 },
-          { name: "Intel Core i9-13900K", price: 65000 },
+          // Intel Core Ultra
+          { name: "Intel Core Ultra 9 285K", price: 85000 },
+          { name: "Intel Core Ultra 7 265K", price: 55000 },
+          { name: "Intel Core Ultra 5 245K", price: 40000 },
+          // Intel 14-е
           { name: "Intel Core i9-14900K", price: 75000 },
-          { name: "AMD Ryzen 3 4100", price: 5000 },
-          { name: "AMD Ryzen 5 3600", price: 8000 },
-          { name: "AMD Ryzen 5 5600", price: 12000 },
-          { name: "AMD Ryzen 5 7500F", price: 18000 },
-          { name: "AMD Ryzen 7 5800X3D", price: 35000 },
-          { name: "AMD Ryzen 7 7700X", price: 32000 },
+          { name: "Intel Core i9-14900KF", price: 72000 },
+          { name: "Intel Core i9-14900KS", price: 85000 },
+          { name: "Intel Core i7-14700K", price: 48000 },
+          { name: "Intel Core i7-14700KF", price: 46000 },
+          { name: "Intel Core i5-14600K", price: 28000 },
+          { name: "Intel Core i5-14600KF", price: 27000 },
+          { name: "Intel Core i5-14400F", price: 18000 },
+          { name: "Intel Core i3-14100F", price: 11000 },
+          // Intel 13-е
+          { name: "Intel Core i9-13900K", price: 65000 },
+          { name: "Intel Core i9-13900KF", price: 62000 },
+          { name: "Intel Core i7-13700K", price: 42000 },
+          { name: "Intel Core i7-13700KF", price: 40000 },
+          { name: "Intel Core i5-13600K", price: 25000 },
+          { name: "Intel Core i5-13600KF", price: 24000 },
+          { name: "Intel Core i5-13400F", price: 17000 },
+          { name: "Intel Core i3-13100F", price: 10000 },
+          // Intel 12-е
+          { name: "Intel Core i9-12900K", price: 50000 },
+          { name: "Intel Core i9-12900KF", price: 48000 },
+          { name: "Intel Core i7-12700K", price: 32000 },
+          { name: "Intel Core i7-12700F", price: 27000 },
+          { name: "Intel Core i5-12600K", price: 22000 },
+          { name: "Intel Core i5-12600KF", price: 21000 },
+          { name: "Intel Core i5-12400F", price: 13000 },
+          { name: "Intel Core i5-12400", price: 14500 },
+          { name: "Intel Core i3-12100F", price: 8500 },
+          { name: "Intel Core i3-12100", price: 10000 },
+          // Intel 11-е / 10-е
+          { name: "Intel Core i9-11900K", price: 35000 },
+          { name: "Intel Core i7-11700K", price: 25000 },
+          { name: "Intel Core i5-11400F", price: 10000 },
+          { name: "Intel Core i5-10400F", price: 9000 },
+          { name: "Intel Core i7-10700K", price: 22000 },
+          { name: "Intel Core i3-10100F", price: 6000 },
+          { name: "Intel Core i3-10105F", price: 6500 },
+          { name: "Intel Pentium Gold G7400", price: 7000 },
+          { name: "Intel Celeron G5905", price: 4000 },
+          { name: "Intel Celeron G6900", price: 5000 },
+          // AMD Ryzen 9000
+          { name: "AMD Ryzen 9 9950X3D", price: 85000 },
+          { name: "AMD Ryzen 9 9950X", price: 70000 },
+          { name: "AMD Ryzen 9 9900X", price: 50000 },
+          { name: "AMD Ryzen 7 9800X3D", price: 60000 },
+          { name: "AMD Ryzen 7 9700X", price: 40000 },
+          { name: "AMD Ryzen 5 9600X", price: 28000 },
+          // AMD Ryzen 8000
+          { name: "AMD Ryzen 7 8700G", price: 30000 },
+          { name: "AMD Ryzen 5 8600G", price: 22000 },
+          { name: "AMD Ryzen 5 8500G", price: 15000 },
+          // AMD Ryzen 7000
+          { name: "AMD Ryzen 9 7950X3D", price: 75000 },
+          { name: "AMD Ryzen 9 7950X", price: 70000 },
+          { name: "AMD Ryzen 9 7900X3D", price: 55000 },
+          { name: "AMD Ryzen 9 7900X", price: 50000 },
+          { name: "AMD Ryzen 9 7900", price: 42000 },
           { name: "AMD Ryzen 7 7800X3D", price: 45000 },
-          { name: "AMD Ryzen 9 7950X", price: 70000 }
+          { name: "AMD Ryzen 7 7700X", price: 32000 },
+          { name: "AMD Ryzen 7 7700", price: 30000 },
+          { name: "AMD Ryzen 5 7600X", price: 22000 },
+          { name: "AMD Ryzen 5 7600", price: 20000 },
+          { name: "AMD Ryzen 5 7500F", price: 18000 },
+          // AMD Ryzen 5000
+          { name: "AMD Ryzen 9 5950X", price: 45000 },
+          { name: "AMD Ryzen 9 5900X", price: 40000 },
+          { name: "AMD Ryzen 7 5800X3D", price: 35000 },
+          { name: "AMD Ryzen 7 5800X", price: 22000 },
+          { name: "AMD Ryzen 7 5700X3D", price: 25000 },
+          { name: "AMD Ryzen 7 5700X", price: 18000 },
+          { name: "AMD Ryzen 5 5600X", price: 14000 },
+          { name: "AMD Ryzen 5 5600", price: 12000 },
+          { name: "AMD Ryzen 5 5600G", price: 12500 },
+          { name: "AMD Ryzen 5 5600GT", price: 13000 },
+          { name: "AMD Ryzen 5 5500", price: 9000 },
+          // AMD Ryzen 3000
+          { name: "AMD Ryzen 9 3950X", price: 45000 },
+          { name: "AMD Ryzen 7 3800X", price: 20000 },
+          { name: "AMD Ryzen 7 3700X", price: 15000 },
+          { name: "AMD Ryzen 5 3600X", price: 10000 },
+          { name: "AMD Ryzen 5 3600", price: 8000 },
+          { name: "AMD Ryzen 5 3400G", price: 9000 },
+          { name: "AMD Ryzen 3 3200G", price: 6500 },
+          { name: "AMD Ryzen 3 4100", price: 5000 },
+          { name: "AMD Ryzen 3 4300G", price: 6000 },
+          // Threadripper
+          { name: "AMD Ryzen Threadripper 7980X", price: 500000 },
+          { name: "AMD Ryzen Threadripper 7970X", price: 350000 },
+          { name: "AMD Ryzen Threadripper PRO 5995WX", price: 600000 }
         ]
       },
       gpu: {
         title: "Видеокарта",
         items: [
           { name: "Без видеокарты (встройка)", price: 0 },
-          { name: "GTX 1050 Ti", price: 12000 },
-          { name: "GTX 1650", price: 16000 },
-          { name: "RTX 3050", price: 23000 },
-          { name: "RTX 3060", price: 28000 },
-          { name: "RTX 3070", price: 40000 },
-          { name: "RTX 3080", price: 55000 },
-          { name: "RTX 4060", price: 38000 },
-          { name: "RTX 4060 Ti", price: 48000 },
-          { name: "RTX 4070", price: 60000 },
-          { name: "RTX 4070 Ti", price: 75000 },
-          { name: "RTX 4080 Super", price: 110000 },
-          { name: "RTX 4090", price: 200000 },
-          { name: "AMD RX 6600", price: 25000 },
-          { name: "AMD RX 6700 XT", price: 35000 },
-          { name: "AMD RX 6800 XT", price: 50000 },
-          { name: "AMD RX 7600", price: 30000 },
+          // NVIDIA RTX 50
+          { name: "NVIDIA RTX 5090", price: 350000 },
+          { name: "NVIDIA RTX 5080", price: 150000 },
+          { name: "NVIDIA RTX 5070 Ti", price: 100000 },
+          { name: "NVIDIA RTX 5070", price: 70000 },
+          { name: "NVIDIA RTX 5060 Ti", price: 50000 },
+          { name: "NVIDIA RTX 5060", price: 40000 },
+          // NVIDIA RTX 40
+          { name: "NVIDIA RTX 4090", price: 200000 },
+          { name: "NVIDIA RTX 4080 Super", price: 110000 },
+          { name: "NVIDIA RTX 4080", price: 100000 },
+          { name: "NVIDIA RTX 4070 Ti Super", price: 90000 },
+          { name: "NVIDIA RTX 4070 Ti", price: 75000 },
+          { name: "NVIDIA RTX 4070 Super", price: 65000 },
+          { name: "NVIDIA RTX 4070", price: 60000 },
+          { name: "NVIDIA RTX 4060 Ti", price: 48000 },
+          { name: "NVIDIA RTX 4060", price: 38000 },
+          // NVIDIA RTX 30
+          { name: "NVIDIA RTX 3090 Ti", price: 130000 },
+          { name: "NVIDIA RTX 3090", price: 100000 },
+          { name: "NVIDIA RTX 3080 Ti", price: 65000 },
+          { name: "NVIDIA RTX 3080", price: 55000 },
+          { name: "NVIDIA RTX 3070 Ti", price: 45000 },
+          { name: "NVIDIA RTX 3070", price: 40000 },
+          { name: "NVIDIA RTX 3060 Ti", price: 33000 },
+          { name: "NVIDIA RTX 3060", price: 28000 },
+          { name: "NVIDIA RTX 3050", price: 23000 },
+          // NVIDIA RTX 20
+          { name: "NVIDIA RTX 2080 Ti", price: 45000 },
+          { name: "NVIDIA RTX 2080 Super", price: 35000 },
+          { name: "NVIDIA RTX 2080", price: 30000 },
+          { name: "NVIDIA RTX 2070 Super", price: 28000 },
+          { name: "NVIDIA RTX 2070", price: 25000 },
+          { name: "NVIDIA RTX 2060 Super", price: 25000 },
+          { name: "NVIDIA RTX 2060", price: 22000 },
+          // NVIDIA GTX 16/10
+          { name: "NVIDIA GTX 1660 Ti", price: 20000 },
+          { name: "NVIDIA GTX 1660 Super", price: 18000 },
+          { name: "NVIDIA GTX 1660", price: 17000 },
+          { name: "NVIDIA GTX 1650 Super", price: 17000 },
+          { name: "NVIDIA GTX 1650", price: 16000 },
+          { name: "NVIDIA GTX 1080 Ti", price: 30000 },
+          { name: "NVIDIA GTX 1080", price: 25000 },
+          { name: "NVIDIA GTX 1070 Ti", price: 20000 },
+          { name: "NVIDIA GTX 1070", price: 18000 },
+          { name: "NVIDIA GTX 1060 6GB", price: 13000 },
+          { name: "NVIDIA GTX 1050 Ti", price: 12000 },
+          // AMD RX 9000
+          { name: "AMD RX 9070 XT", price: 90000 },
+          { name: "AMD RX 9070", price: 75000 },
+          { name: "AMD RX 9060 XT", price: 50000 },
+          // AMD RX 7000
+          { name: "AMD RX 7900 XTX", price: 110000 },
+          { name: "AMD RX 7900 XT", price: 90000 },
+          { name: "AMD RX 7900 GRE", price: 70000 },
           { name: "AMD RX 7800 XT", price: 60000 },
-          { name: "AMD RX 7900 XTX", price: 110000 }
+          { name: "AMD RX 7700 XT", price: 45000 },
+          { name: "AMD RX 7600", price: 30000 },
+          // AMD RX 6000
+          { name: "AMD RX 6950 XT", price: 60000 },
+          { name: "AMD RX 6900 XT", price: 55000 },
+          { name: "AMD RX 6800 XT", price: 50000 },
+          { name: "AMD RX 6800", price: 45000 },
+          { name: "AMD RX 6750 XT", price: 38000 },
+          { name: "AMD RX 6700 XT", price: 35000 },
+          { name: "AMD RX 6650 XT", price: 30000 },
+          { name: "AMD RX 6600 XT", price: 28000 },
+          { name: "AMD RX 6600", price: 25000 },
+          { name: "AMD RX 6500 XT", price: 15000 },
+          { name: "AMD RX 6400", price: 12000 },
+          // AMD RX 5000
+          { name: "AMD RX 5700 XT", price: 25000 },
+          { name: "AMD RX 5700", price: 20000 },
+          { name: "AMD RX 5600 XT", price: 18000 },
+          { name: "AMD RX 5500 XT", price: 14000 },
+          // AMD RX 500/400
+          { name: "AMD RX 580 8GB", price: 10000 },
+          { name: "AMD RX 570", price: 8000 },
+          { name: "AMD RX 550", price: 5000 },
+          // Intel Arc
+          { name: "Intel Arc B580", price: 40000 },
+          { name: "Intel Arc B570", price: 30000 },
+          { name: "Intel Arc A770", price: 35000 },
+          { name: "Intel Arc A750", price: 28000 },
+          { name: "Intel Arc A380", price: 13000 }
         ]
       },
       ram: {
         title: "Оперативная память",
         items: [
+          // DDR4 без бренда
+          { name: "8 ГБ DDR4 2666", price: 4000 },
           { name: "8 ГБ DDR4 3200", price: 4500 },
           { name: "16 ГБ DDR4 3200 (2×8)", price: 8000 },
           { name: "16 ГБ DDR4 3600 (2×8)", price: 8500 },
           { name: "32 ГБ DDR4 3600 (2×16)", price: 15500 },
           { name: "64 ГБ DDR4 3600 (4×16)", price: 29000 },
-
+          // DDR4 брендовая
+          { name: "Kingston Fury 8 ГБ DDR4 3200", price: 5000 },
+          { name: "Kingston Fury 16 ГБ DDR4 3200 (2×8)", price: 9000 },
+          { name: "Kingston Fury 32 ГБ DDR4 3600 (2×16)", price: 17000 },
+          { name: "Corsair Vengeance 16 ГБ DDR4 3200 (2×8)", price: 9000 },
+          { name: "Corsair Vengeance 32 ГБ DDR4 3600 (2×16)", price: 17500 },
+          { name: "G.Skill Trident Z RGB 16 ГБ DDR4 3600", price: 11000 },
+          { name: "G.Skill Trident Z RGB 32 ГБ DDR4 3600", price: 22000 },
+          { name: "ADATA XPG Spectrix D50 16 ГБ DDR4 3600", price: 9500 },
+          { name: "Crucial Pro 32 ГБ DDR4 3200", price: 17000 },
+          // DDR5 без бренда
           { name: "16 ГБ DDR5 5200", price: 22000 },
           { name: "16 ГБ DDR5 5600", price: 23000 },
           { name: "16 ГБ DDR5 6000", price: 24000 },
           { name: "32 ГБ DDR5 5600 (2×16)", price: 43000 },
           { name: "32 ГБ DDR5 6000 (2×16)", price: 45000 },
           { name: "32 ГБ DDR5 6400 (2×16)", price: 47000 },
+          { name: "32 ГБ DDR5 7200 (2×16)", price: 55000 },
           { name: "48 ГБ DDR5 6000 (2×24)", price: 63000 },
           { name: "64 ГБ DDR5 5600 (2×32)", price: 82000 },
           { name: "64 ГБ DDR5 6000 (2×32)", price: 85000 },
           { name: "96 ГБ DDR5 6000 (2×48)", price: 125000 },
-          { name: "128 ГБ DDR5 5600 (4×32)", price: 165000 }
+          { name: "128 ГБ DDR5 5600 (4×32)", price: 165000 },
+          // DDR5 брендовая
+          { name: "Kingston Fury Beast 16 ГБ DDR5 5200", price: 24000 },
+          { name: "Kingston Fury Beast 32 ГБ DDR5 6000", price: 47000 },
+          { name: "Corsair Vengeance 16 ГБ DDR5 5600", price: 25000 },
+          { name: "Corsair Vengeance 32 ГБ DDR5 6000", price: 48000 },
+          { name: "Corsair Dominator 32 ГБ DDR5 6600", price: 65000 },
+          { name: "G.Skill Trident Z5 RGB 32 ГБ DDR5 6000", price: 50000 },
+          { name: "G.Skill Trident Z5 RGB 64 ГБ DDR5 6000", price: 90000 },
+          { name: "ADATA XPG Lancer 32 ГБ DDR5 6000", price: 45000 },
+          { name: "TeamGroup T-Force Delta 32 ГБ DDR5 6000", price: 47000 }
         ]
       },
       storage: {
         title: "Накопитель (SSD/HDD)",
         items: [
-          { name: "HDD 1 ТБ", price: 4500 },
-          { name: "HDD 2 ТБ", price: 7000 },
+          // HDD
+          { name: "Seagate Barracuda 1 ТБ", price: 4500 },
+          { name: "Seagate Barracuda 2 ТБ", price: 7000 },
+          { name: "Seagate Barracuda 4 ТБ", price: 12000 },
+          { name: "Seagate Barracuda 8 ТБ", price: 22000 },
+          { name: "WD Blue 1 ТБ", price: 4500 },
+          { name: "WD Blue 2 ТБ", price: 7000 },
+          { name: "WD Blue 4 ТБ", price: 12000 },
+          { name: "WD Red Plus 4 ТБ", price: 15000 },
+          { name: "Toshiba P300 1 ТБ", price: 4500 },
+          { name: "Toshiba P300 2 ТБ", price: 7000 },
+          // SSD SATA
           { name: "SSD 256 ГБ SATA", price: 2500 },
           { name: "SSD 512 ГБ SATA", price: 4000 },
           { name: "SSD 1 ТБ SATA", price: 7000 },
+          { name: "Samsung 870 EVO 500 ГБ", price: 5500 },
+          { name: "Samsung 870 EVO 1 ТБ", price: 10000 },
+          { name: "Samsung 870 EVO 2 ТБ", price: 18000 },
+          { name: "Crucial BX500 480 ГБ", price: 4000 },
+          { name: "Crucial BX500 1 ТБ", price: 7000 },
+          { name: "Kingston A400 480 ГБ", price: 4000 },
+          // SSD NVMe
           { name: "SSD 512 ГБ NVMe", price: 5000 },
           { name: "SSD 1 ТБ NVMe", price: 9000 },
           { name: "SSD 2 ТБ NVMe", price: 17000 },
-          { name: "SSD 4 ТБ NVMe", price: 35000 }
+          { name: "SSD 4 ТБ NVMe", price: 35000 },
+          { name: "Samsung 980 Pro 1 ТБ", price: 14000 },
+          { name: "Samsung 990 Pro 1 ТБ", price: 18000 },
+          { name: "Samsung 990 Pro 2 ТБ", price: 32000 },
+          { name: "Samsung 990 Pro 4 ТБ", price: 60000 },
+          { name: "WD Black SN850X 1 ТБ", price: 16000 },
+          { name: "WD Black SN850X 2 ТБ", price: 30000 },
+          { name: "WD Black SN770 1 ТБ", price: 12000 },
+          { name: "WD Blue SN580 1 ТБ", price: 10000 },
+          { name: "Crucial P3 Plus 1 ТБ", price: 9500 },
+          { name: "Crucial T700 2 ТБ", price: 35000 },
+          { name: "Kingston NV2 1 ТБ", price: 9000 },
+          { name: "Kingston KC3000 1 ТБ", price: 14000 },
+          { name: "ADATA Legend 960 1 ТБ", price: 12000 }
         ]
       },
       motherboard: {
         title: "Материнская плата",
         items: [
-          { name: "H610M (Intel)", price: 8000 },
-          { name: "B660M (Intel)", price: 13000 },
-          { name: "B760M (Intel)", price: 16000 },
-          { name: "Z790 (Intel)", price: 28000 },
-          { name: "A520M (AMD)", price: 7500 },
-          { name: "B550M (AMD)", price: 13000 },
-          { name: "B650M (AMD)", price: 20000 },
-          { name: "X670E (AMD)", price: 40000 }
+          // Intel LGA1700
+          { name: "ASUS Prime H610M-K", price: 8000 },
+          { name: "MSI PRO H610M-E", price: 7500 },
+          { name: "Gigabyte H610M H", price: 7500 },
+          { name: "ASRock H610M-HDV", price: 7000 },
+          { name: "ASUS Prime B660M-K", price: 12000 },
+          { name: "MSI PRO B660M-A", price: 13000 },
+          { name: "Gigabyte B660M DS3H", price: 13000 },
+          { name: "ASUS Prime B760M-K", price: 15000 },
+          { name: "MSI PRO B760M-A", price: 17000 },
+          { name: "Gigabyte B760M DS3H", price: 16000 },
+          { name: "ASRock B760M Pro RS", price: 15000 },
+          { name: "ASUS TUF Gaming B760-Plus", price: 22000 },
+          { name: "MSI MAG B760 Tomahawk", price: 24000 },
+          { name: "Gigabyte B760 Aorus Elite", price: 25000 },
+          { name: "ASUS ROG Strix Z690-A", price: 28000 },
+          { name: "MSI MPG Z690 Edge", price: 30000 },
+          { name: "ASUS ROG Strix Z790-A", price: 35000 },
+          { name: "MSI MPG Z790 Carbon", price: 45000 },
+          { name: "Gigabyte Z790 Aorus Master", price: 50000 },
+          { name: "ASUS ROG Maximus Z790 Hero", price: 70000 },
+          // Intel LGA1851
+          { name: "ASUS Prime Z890-P", price: 35000 },
+          { name: "MSI MAG Z890 Tomahawk", price: 42000 },
+          { name: "Gigabyte Z890 Aorus Elite", price: 45000 },
+          { name: "ASUS ROG Maximus Z890 Hero", price: 80000 },
+          // Intel LGA1200
+          { name: "ASUS Prime H510M-K", price: 6500 },
+          { name: "MSI H510M-A Pro", price: 6500 },
+          { name: "ASUS Prime B560M-K", price: 10000 },
+          { name: "MSI MAG B560M Bazooka", price: 12000 },
+          { name: "ASUS TUF Z590-Plus", price: 18000 },
+          // Intel LGA1151
+          { name: "ASUS Prime H310M-K", price: 4000 },
+          { name: "MSI H310M Pro", price: 4000 },
+          { name: "Gigabyte B360M DS3H", price: 6000 },
+          // AMD AM5
+          { name: "ASUS Prime A620M-K", price: 10000 },
+          { name: "MSI PRO A620M-E", price: 9500 },
+          { name: "Gigabyte A620M H", price: 9500 },
+          { name: "ASUS TUF B650-Plus", price: 22000 },
+          { name: "MSI MAG B650 Tomahawk", price: 24000 },
+          { name: "Gigabyte B650 Aorus Elite", price: 25000 },
+          { name: "ASRock B650M Pro RS", price: 20000 },
+          { name: "ASUS ROG Strix B650E-F", price: 35000 },
+          { name: "MSI MPG X670E Carbon", price: 50000 },
+          { name: "ASUS ROG Crosshair X670E Hero", price: 80000 },
+          { name: "Gigabyte X870 Aorus Elite", price: 45000 },
+          { name: "ASUS ROG Strix X870-E", price: 55000 },
+          // AMD AM4
+          { name: "ASUS Prime A320M-K", price: 5500 },
+          { name: "MSI A320M-A Pro", price: 5500 },
+          { name: "ASUS Prime A520M-K", price: 7000 },
+          { name: "MSI PRO A520M-A", price: 7500 },
+          { name: "Gigabyte A520M DS3H", price: 7500 },
+          { name: "ASUS Prime B450M-K", price: 8000 },
+          { name: "MSI B450M Pro-VDH", price: 8500 },
+          { name: "ASUS TUF B450-Plus", price: 11000 },
+          { name: "ASUS Prime B550M-K", price: 12000 },
+          { name: "MSI MAG B550 Tomahawk", price: 18000 },
+          { name: "Gigabyte B550 Aorus Elite", price: 18000 },
+          { name: "ASUS ROG Strix B550-F", price: 22000 },
+          { name: "ASUS ROG Strix X570-F", price: 28000 },
+          { name: "MSI MPG X570S Carbon", price: 35000 }
         ]
       },
       psu: {
         title: "Блок питания",
         items: [
+          // Без бренда
+          { name: "350W", price: 2500 },
+          { name: "400W", price: 3000 },
           { name: "450W", price: 3500 },
+          { name: "500W", price: 4000 },
           { name: "550W", price: 4500 },
+          { name: "600W", price: 5000 },
           { name: "650W", price: 6000 },
+          { name: "700W", price: 7000 },
           { name: "750W", price: 8000 },
+          { name: "800W", price: 9000 },
           { name: "850W", price: 10000 },
           { name: "1000W", price: 14000 },
-          { name: "1200W", price: 22000 }
+          { name: "1200W", price: 22000 },
+          { name: "1500W", price: 30000 },
+          // Брендовые
+          { name: "be quiet! Pure Power 11 500W", price: 7000 },
+          { name: "be quiet! Pure Power 11 700W", price: 10000 },
+          { name: "be quiet! Straight Power 11 850W", price: 18000 },
+          { name: "be quiet! Dark Power 13 1000W", price: 35000 },
+          { name: "Corsair CV550 550W", price: 5500 },
+          { name: "Corsair CX650 650W", price: 8500 },
+          { name: "Corsair RM750e 750W", price: 14000 },
+          { name: "Corsair RM850e 850W", price: 17000 },
+          { name: "Corsair RM1000x 1000W", price: 25000 },
+          { name: "Corsair HX1200 1200W", price: 40000 },
+          { name: "Seasonic Focus GX-650", price: 12000 },
+          { name: "Seasonic Focus GX-750", price: 15000 },
+          { name: "Seasonic Focus GX-850", price: 18000 },
+          { name: "Seasonic Prime TX-1000", price: 35000 },
+          { name: "DeepCool PK550D 550W", price: 5000 },
+          { name: "DeepCool PK650D 650W", price: 6500 },
+          { name: "DeepCool PX850G 850W", price: 14000 },
+          { name: "MSI MAG A650BN 650W", price: 6000 },
+          { name: "MSI MAG A750GL PCIE5", price: 11000 },
+          { name: "MSI MPG A1000G", price: 20000 },
+          { name: "Gigabyte P650B 650W", price: 5500 },
+          { name: "Gigabyte P850GM 850W", price: 10000 },
+          { name: "Cougar VTE X2 600W", price: 5000 },
+          { name: "AeroCool VX PLUS 500W", price: 3500 }
         ]
       },
       case: {
         title: "Корпус",
         items: [
+          // Без бренда
+          { name: "Mini Tower", price: 2500 },
           { name: "Midi Tower базовый", price: 3000 },
           { name: "Midi Tower с подсветкой", price: 5000 },
+          { name: "Midi Tower с сеткой", price: 6000 },
+          { name: "Midi Tower с СЖО", price: 9000 },
           { name: "Full Tower", price: 8000 },
+          { name: "Full Tower с СЖО", price: 12000 },
+          { name: "Full Tower премиум", price: 18000 },
           { name: "Mini-ITX корпус", price: 7000 },
-          { name: "Корпус с СЖО", price: 13000 }
+          { name: "Корпус с СЖО", price: 13000 },
+          // Брендовые
+          { name: "DeepCool CH510", price: 7000 },
+          { name: "DeepCool CK560", price: 8000 },
+          { name: "DeepCool MATREXX 55", price: 5500 },
+          { name: "DeepCool MORPHEUS", price: 25000 },
+          { name: "NZXT H5 Flow", price: 10000 },
+          { name: "NZXT H7 Flow", price: 16000 },
+          { name: "NZXT H9 Elite", price: 28000 },
+          { name: "NZXT H9 Flow", price: 22000 },
+          { name: "Lian Li O11 Dynamic", price: 18000 },
+          { name: "Lian Li O11 Dynamic EVO", price: 22000 },
+          { name: "Lian Li Lancool 216", price: 12000 },
+          { name: "Lian Li Lancool III", price: 16000 },
+          { name: "Fractal Design North", price: 18000 },
+          { name: "Fractal Design Pop Air", price: 11000 },
+          { name: "Fractal Design Torrent", price: 25000 },
+          { name: "Corsair 4000D Airflow", price: 12000 },
+          { name: "Corsair 5000D Airflow", price: 18000 },
+          { name: "Corsair iCUE 5000X RGB", price: 22000 },
+          { name: "MSI MPG Velox 100R", price: 10000 },
+          { name: "MSI MAG Forge 100M", price: 6000 },
+          { name: "Cooler Master MasterBox TD500", price: 11000 },
+          { name: "Cooler Master HAF 500", price: 15000 },
+          { name: "be quiet! Pure Base 500", price: 10000 },
+          { name: "be quiet! Silent Base 802", price: 20000 }
         ]
       },
       cooling: {
         title: "Охлаждение",
         items: [
+          // Без бренда
           { name: "Боксовый кулер", price: 1500 },
-          { name: "Башенный кулер", price: 4000 },
+          { name: "Башенный кулер 2 тепл. трубки", price: 2500 },
+          { name: "Башенный кулер 4 тепл. трубки", price: 4000 },
+          { name: "Башенный кулер 6 тепл. трубок", price: 6000 },
+          { name: "Двухбашенный кулер", price: 8000 },
+          { name: "СЖО 120 мм", price: 6000 },
           { name: "СЖО 240 мм", price: 8000 },
-          { name: "СЖО 360 мм", price: 13000 }
+          { name: "СЖО 280 мм", price: 10000 },
+          { name: "СЖО 360 мм", price: 13000 },
+          { name: "СЖО 420 мм", price: 18000 },
+          // Брендовые
+          { name: "Noctua NH-L9i-17xx", price: 7000 },
+          { name: "Noctua NH-U12S", price: 12000 },
+          { name: "Noctua NH-U14S", price: 15000 },
+          { name: "Noctua NH-D15", price: 18000 },
+          { name: "Noctua NH-D15 chromax.black", price: 20000 },
+          { name: "DeepCool AK400", price: 4500 },
+          { name: "DeepCool AK620", price: 8500 },
+          { name: "DeepCool AK620 Digital", price: 11000 },
+          { name: "DeepCool LT720 360 мм СЖО", price: 16000 },
+          { name: "DeepCool LS720 SE", price: 13000 },
+          { name: "DeepCool LE520 240 мм", price: 6500 },
+          { name: "Arctic Freezer 34 eSports DUO", price: 7000 },
+          { name: "Arctic Liquid Freezer III 240", price: 12000 },
+          { name: "Arctic Liquid Freezer III 280", price: 14000 },
+          { name: "Arctic Liquid Freezer III 360", price: 17000 },
+          { name: "Arctic Liquid Freezer III 420", price: 22000 },
+          { name: "be quiet! Pure Rock 2", price: 6000 },
+          { name: "be quiet! Dark Rock Pro 5", price: 16000 },
+          { name: "be quiet! Silent Loop 2 280", price: 16000 },
+          { name: "Lian Li Galahad II Trinity 240", price: 14000 },
+          { name: "Lian Li Galahad II Trinity 360", price: 18000 },
+          { name: "Corsair iCUE H100i Elite", price: 16000 },
+          { name: "Corsair iCUE H150i Elite", price: 22000 },
+          { name: "Corsair iCUE LINK TITAN 360 RX", price: 28000 },
+          { name: "MSI MAG Coreliquid 240R V2", price: 12000 },
+          { name: "MSI MAG Coreliquid 360R V2", price: 16000 },
+          { name: "Cooler Master Hyper 212", price: 4000 },
+          { name: "Cooler Master MasterLiquid ML240L", price: 9000 },
+          { name: "Cooler Master MasterLiquid ML360L", price: 14000 },
+          { name: "Thermalright Peerless Assassin 120 SE", price: 4500 },
+          { name: "Thermalright Phantom Spirit 120 SE", price: 6500 },
+          { name: "Thermalright Frozen Notte 360", price: 10000 }
         ]
       }
     };
@@ -388,7 +566,7 @@
 
       wrapper.innerHTML = `
         <label>${group.title}</label>
-        <input class="search-input" type="text" placeholder="Поиск: ${group.title.toLowerCase()}..." data-key="${key}">
+        <input class="search-input" type="text" placeholder="Поиск: ${group.title.toLowerCase()} (бренд, модель)..." data-key="${key}">
         <div class="parts-list" id="list-${key}"></div>
       `;
 
@@ -410,18 +588,13 @@
       };
 
       renderList();
-
       input.addEventListener("input", () => renderList(input.value));
 
       list.addEventListener("click", e => {
         const item = e.target.closest(".part-item");
         if (!item || !item.dataset.name) return;
 
-        selected[key] = {
-          name: item.dataset.name,
-          price: Number(item.dataset.price)
-        };
-
+        selected[key] = { name: item.dataset.name, price: Number(item.dataset.price) };
         renderList(input.value);
         updateTotal();
         hideError();
@@ -431,54 +604,26 @@
     function updateTotal() {
       let total = 0;
       Object.values(selected).forEach(p => total += p.price);
-      document.getElementById("total").textContent =
-        "Итого: " + total.toLocaleString("ru-RU") + " ₽";
+      document.getElementById("total").textContent = "Итого: " + total.toLocaleString("ru-RU") + " ₽";
     }
-
-    function showError(text) {
-      errorEl.textContent = text;
-      errorEl.classList.add("active");
-    }
-
-    function hideError() {
-      errorEl.classList.remove("active");
-      errorEl.textContent = "";
-    }
-
-    function openBuilder() {
-      document.getElementById("builderModal").classList.add("active");
-      updateTotal();
-      hideError();
-    }
-
-    function closeBuilder() {
-      document.getElementById("builderModal").classList.remove("active");
-    }
+    function showError(text) { errorEl.textContent = text; errorEl.classList.add("active"); }
+    function hideError() { errorEl.classList.remove("active"); errorEl.textContent = ""; }
+    function openBuilder() { document.getElementById("builderModal").classList.add("active"); updateTotal(); hideError(); }
+    function closeBuilder() { document.getElementById("builderModal").classList.remove("active"); }
 
     function submitBuild() {
       const keys = Object.keys(PARTS);
       const missing = keys.filter(k => !selected[k]);
-
       if (missing.length > 0) {
-        showError("Пожалуйста, выбери все комплектующие. Осталось: " +
-          missing.map(k => PARTS[k].title).join(", "));
+        showError("Пожалуйста, выбери все комплектующие. Осталось: " + missing.map(k => PARTS[k].title).join(", "));
         return;
       }
-
       hideError();
-
       let total = 0;
-      const parts = keys.map(k => {
-        total += selected[k].price;
-        return selected[k].name;
-      });
-
-      const build = { id: "BUILD-" + Date.now(), parts, total };
-      localStorage.setItem("lastBuild", JSON.stringify(build));
-
+      const parts = keys.map(k => { total += selected[k].price; return selected[k].name; });
+      localStorage.setItem("lastBuild", JSON.stringify({ id: "BUILD-" + Date.now(), parts, total }));
       window.location.href = "https://t.me/borzy_s";
     }
   </script>
-
 </body>
 </html>
