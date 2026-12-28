@@ -34,7 +34,6 @@
       padding: 30px 20px;
     }
 
-    /* Большая квадратная кнопка */
     .create-btn {
       width: min(80vmin, 520px);
       aspect-ratio: 1 / 1;
@@ -51,7 +50,6 @@
       justify-content: center;
       gap: 16px;
       transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-      box-shadow: 0 0 0 rgba(108, 92, 231, 0);
     }
 
     .create-btn:hover {
@@ -69,7 +67,7 @@
       font-size: 13px;
     }
 
-    /* Модальное окно выбора комплектующих */
+    /* Модальное окно */
     .modal {
       display: none;
       position: fixed;
@@ -89,7 +87,7 @@
       border-radius: 16px;
       padding: 24px;
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       max-height: 90vh;
       overflow-y: auto;
     }
@@ -107,22 +105,45 @@
       letter-spacing: 0.5px;
     }
 
-    select {
+    .search-input {
       width: 100%;
-      padding: 12px;
+      padding: 10px 12px;
       background: #12121c;
       border: 1px solid #2e2e45;
-      border-radius: 8px;
+      border-radius: 8px 8px 0 0;
       color: #fff;
       font-size: 15px;
       font-family: inherit;
-      cursor: pointer;
     }
 
-    select:focus {
+    .search-input:focus {
       outline: none;
       border-color: #6c5ce7;
     }
+
+    .parts-list {
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid #2e2e45;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      background: #12121c;
+    }
+
+    .part-item {
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      border-bottom: 1px solid #1e1e2f;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .part-item:hover { background: #24243a; }
+    .part-item.selected { background: #6c5ce7; }
+    .part-item .price { color: #9a9ab5; white-space: nowrap; }
+    .part-item.selected .price { color: #fff; }
 
     .total-box {
       background: #12121c;
@@ -178,59 +199,8 @@
   <div class="modal" id="builderModal">
     <div class="modal-content">
       <h2>Выбери комплектующие</h2>
-
-      <div class="part-group">
-        <label>Процессор</label>
-        <select id="cpu">
-          <option value="0">— выбери процессор —</option>
-          <option value="15000" data-name="Ryzen 5 5600">Ryzen 5 5600 — 15 000 ₽</option>
-          <option value="25000" data-name="Ryzen 7 7700">Ryzen 7 7700 — 25 000 ₽</option>
-          <option value="45000" data-name="Intel Core i9-14900K">Intel Core i9-14900K — 45 000 ₽</option>
-        </select>
-      </div>
-
-      <div class="part-group">
-        <label>Видеокарта</label>
-        <select id="gpu">
-          <option value="0">— выбери видеокарту —</option>
-          <option value="20000" data-name="RTX 3060">RTX 3060 — 20 000 ₽</option>
-          <option value="45000" data-name="RTX 4070">RTX 4070 — 45 000 ₽</option>
-          <option value="80000" data-name="RTX 4080 Super">RTX 4080 Super — 80 000 ₽</option>
-        </select>
-      </div>
-
-      <div class="part-group">
-        <label>Оперативная память</label>
-        <select id="ram">
-          <option value="0">— выбери ОЗУ —</option>
-          <option value="4000" data-name="16 ГБ DDR4">16 ГБ DDR4 — 4 000 ₽</option>
-          <option value="8000" data-name="32 ГБ DDR5">32 ГБ DDR5 — 8 000 ₽</option>
-          <option value="14000" data-name="64 ГБ DDR5">64 ГБ DDR5 — 14 000 ₽</option>
-        </select>
-      </div>
-
-      <div class="part-group">
-        <label>Накопитель</label>
-        <select id="storage">
-          <option value="0">— выбери память —</option>
-          <option value="5000" data-name="SSD 512 ГБ">SSD 512 ГБ — 5 000 ₽</option>
-          <option value="9000" data-name="SSD 1 ТБ">SSD 1 ТБ — 9 000 ₽</option>
-          <option value="16000" data-name="SSD 2 ТБ">SSD 2 ТБ — 16 000 ₽</option>
-        </select>
-      </div>
-
-      <div class="part-group">
-        <label>Блок питания</label>
-        <select id="psu">
-          <option value="0">— выбери БП —</option>
-          <option value="5000" data-name="650W">650W — 5 000 ₽</option>
-          <option value="8000" data-name="850W">850W — 8 000 ₽</option>
-          <option value="12000" data-name="1000W">1000W — 12 000 ₽</option>
-        </select>
-      </div>
-
+      <div id="groups"></div>
       <div class="total-box" id="total">Итого: 0 ₽</div>
-
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeBuilder()">Отмена</button>
         <button class="btn-primary" onclick="submitBuild()">Оформить заказ</button>
@@ -239,8 +209,185 @@
   </div>
 
   <script>
-    const selects = ["cpu", "gpu", "ram", "storage", "psu"];
+    // ======== ДАННЫЕ КОМПЛЕКТУЮЩИХ ========
+    const PARTS = {
+      cpu: {
+        title: "Процессор",
+        items: [
+          { name: "Intel Celeron G5905", price: 3500 },
+          { name: "Intel Pentium Gold G7400", price: 7500 },
+          { name: "Intel Core i3-12100F", price: 9000 },
+          { name: "Intel Core i5-12400F", price: 13000 },
+          { name: "Intel Core i5-13600KF", price: 22000 },
+          { name: "Intel Core i7-13700K", price: 35000 },
+          { name: "Intel Core i9-13900K", price: 55000 },
+          { name: "Intel Core i9-14900K", price: 65000 },
+          { name: "AMD Ryzen 3 4100", price: 5000 },
+          { name: "AMD Ryzen 5 3600", price: 9000 },
+          { name: "AMD Ryzen 5 5600", price: 15000 },
+          { name: "AMD Ryzen 5 7500F", price: 16000 },
+          { name: "AMD Ryzen 7 5800X3D", price: 28000 },
+          { name: "AMD Ryzen 7 7700X", price: 30000 },
+          { name: "AMD Ryzen 7 7800X3D", price: 40000 },
+          { name: "AMD Ryzen 9 7950X", price: 60000 }
+        ]
+      },
+      gpu: {
+        title: "Видеокарта",
+        items: [
+          { name: "Без видеокарты (встройка)", price: 0 },
+          { name: "GTX 1050 Ti", price: 8000 },
+          { name: "GTX 1650", price: 12000 },
+          { name: "RTX 3050", price: 20000 },
+          { name: "RTX 3060", price: 25000 },
+          { name: "RTX 3070", price: 35000 },
+          { name: "RTX 3080", price: 50000 },
+          { name: "RTX 4060", price: 35000 },
+          { name: "RTX 4060 Ti", price: 42000 },
+          { name: "RTX 4070", price: 55000 },
+          { name: "RTX 4070 Ti", price: 70000 },
+          { name: "RTX 4080 Super", price: 90000 },
+          { name: "RTX 4090", price: 150000 },
+          { name: "AMD RX 6600", price: 22000 },
+          { name: "AMD RX 6700 XT", price: 30000 },
+          { name: "AMD RX 6800 XT", price: 45000 },
+          { name: "AMD RX 7600", price: 28000 },
+          { name: "AMD RX 7800 XT", price: 55000 },
+          { name: "AMD RX 7900 XTX", price: 95000 }
+        ]
+      },
+      ram: {
+        title: "Оперативная память",
+        items: [
+          { name: "8 ГБ DDR4 2666", price: 2000 },
+          { name: "16 ГБ DDR4 3200", price: 4000 },
+          { name: "32 ГБ DDR4 3600", price: 8000 },
+          { name: "16 ГБ DDR5 5200", price: 6000 },
+          { name: "32 ГБ DDR5 6000", price: 10000 },
+          { name: "64 ГБ DDR5 6000", price: 18000 },
+          { name: "128 ГБ DDR5", price: 35000 }
+        ]
+      },
+      storage: {
+        title: "Накопитель (SSD/HDD)",
+        items: [
+          { name: "HDD 1 ТБ", price: 4000 },
+          { name: "HDD 2 ТБ", price: 6500 },
+          { name: "SSD 256 ГБ SATA", price: 2500 },
+          { name: "SSD 512 ГБ SATA", price: 4000 },
+          { name: "SSD 1 ТБ SATA", price: 7000 },
+          { name: "SSD 512 ГБ NVMe", price: 5000 },
+          { name: "SSD 1 ТБ NVMe", price: 9000 },
+          { name: "SSD 2 ТБ NVMe", price: 16000 },
+          { name: "SSD 4 ТБ NVMe", price: 30000 }
+        ]
+      },
+      motherboard: {
+        title: "Материнская плата",
+        items: [
+          { name: "H610M (Intel)", price: 7000 },
+          { name: "B660M (Intel)", price: 12000 },
+          { name: "B760M (Intel)", price: 15000 },
+          { name: "Z790 (Intel)", price: 25000 },
+          { name: "A520M (AMD)", price: 7000 },
+          { name: "B550M (AMD)", price: 12000 },
+          { name: "B650M (AMD)", price: 18000 },
+          { name: "X670E (AMD)", price: 35000 }
+        ]
+      },
+      psu: {
+        title: "Блок питания",
+        items: [
+          { name: "450W", price: 3500 },
+          { name: "550W", price: 4500 },
+          { name: "650W", price: 6000 },
+          { name: "750W", price: 8000 },
+          { name: "850W", price: 10000 },
+          { name: "1000W", price: 14000 },
+          { name: "1200W", price: 20000 }
+        ]
+      },
+      case: {
+        title: "Корпус",
+        items: [
+          { name: "Midi Tower базовый", price: 3000 },
+          { name: "Midi Tower с подсветкой", price: 5000 },
+          { name: "Full Tower", price: 8000 },
+          { name: "Mini-ITX корпус", price: 6000 },
+          { name: "Корпус с СЖО", price: 12000 }
+        ]
+      },
+      cooling: {
+        title: "Охлаждение",
+        items: [
+          { name: "Боксовый кулер", price: 1500 },
+          { name: "Башенный кулер", price: 4000 },
+          { name: "СЖО 240 мм", price: 8000 },
+          { name: "СЖО 360 мм", price: 13000 }
+        ]
+      }
+    };
 
+    // ======== СОСТОЯНИЕ ========
+    const selected = {}; // ключ категории → выбранный объект
+
+    // ======== РЕНДЕР ФОРМЫ ========
+    const groupsEl = document.getElementById("groups");
+
+    Object.entries(PARTS).forEach(([key, group]) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "part-group";
+
+      wrapper.innerHTML = `
+        <label>${group.title}</label>
+        <input class="search-input" type="text" placeholder="Поиск: ${group.title.toLowerCase()}..." data-key="${key}">
+        <div class="parts-list" id="list-${key}"></div>
+      `;
+
+      groupsEl.appendChild(wrapper);
+
+      const input = wrapper.querySelector(".search-input");
+      const list = wrapper.querySelector(".parts-list");
+
+      const renderList = (filter = "") => {
+        const q = filter.trim().toLowerCase();
+        const items = group.items.filter(i => i.name.toLowerCase().includes(q));
+        list.innerHTML = items.map(i => `
+          <div class="part-item ${selected[key] && selected[key].name === i.name ? "selected" : ""}"
+               data-key="${key}" data-name="${i.name}" data-price="${i.price}">
+            <span>${i.name}</span>
+            <span class="price">${i.price.toLocaleString("ru-RU")} ₽</span>
+          </div>
+        `).join("") || '<div class="part-item">Ничего не найдено</div>';
+      };
+
+      renderList();
+
+      input.addEventListener("input", () => renderList(input.value));
+
+      list.addEventListener("click", e => {
+        const item = e.target.closest(".part-item");
+        if (!item || !item.dataset.name) return;
+
+        selected[key] = {
+          name: item.dataset.name,
+          price: Number(item.dataset.price)
+        };
+
+        renderList(input.value);
+        updateTotal();
+      });
+    });
+
+    // ======== ПОДСЧЁТ СУММЫ ========
+    function updateTotal() {
+      let total = 0;
+      Object.values(selected).forEach(p => total += p.price);
+      document.getElementById("total").textContent =
+        "Итого: " + total.toLocaleString("ru-RU") + " ₽";
+    }
+
+    // ======== ОТКРЫТИЕ / ЗАКРЫТИЕ ========
     function openBuilder() {
       document.getElementById("builderModal").classList.add("active");
       updateTotal();
@@ -250,50 +397,26 @@
       document.getElementById("builderModal").classList.remove("active");
     }
 
-    function updateTotal() {
-      let total = 0;
-      selects.forEach(id => {
-        total += Number(document.getElementById(id).value);
-      });
-      document.getElementById("total").textContent =
-        "Итого: " + total.toLocaleString("ru-RU") + " ₽";
-    }
-
-    // Пересчёт при любом изменении
-    selects.forEach(id => {
-      document.getElementById(id).addEventListener("change", updateTotal);
-    });
-
+    // ======== ОФОРМЛЕНИЕ ========
     function submitBuild() {
-      const chosen = [];
-      let total = 0;
+      const keys = Object.keys(PARTS);
+      const missing = keys.filter(k => !selected[k]);
 
-      selects.forEach(id => {
-        const sel = document.getElementById(id);
-        const val = Number(sel.value);
-        if (val === 0) {
-          chosen.push(null);
-          return;
-        }
-        const name = sel.options[sel.selectedIndex].dataset.name;
-        chosen.push(name);
-        total += val;
-      });
-
-      if (chosen.includes(null)) {
-        alert("Пожалуйста, выбери все комплектующие.");
+      if (missing.length > 0) {
+        alert("Пожалуйста, выбери все комплектующие. Осталось: " +
+          missing.map(k => PARTS[k].title).join(", "));
         return;
       }
 
-      // Сохраняем сборку (на будущее)
-      const build = {
-        id: "BUILD-" + Date.now(),
-        parts: chosen,
-        total
-      };
+      let total = 0;
+      const parts = keys.map(k => {
+        total += selected[k].price;
+        return selected[k].name;
+      });
+
+      const build = { id: "BUILD-" + Date.now(), parts, total };
       localStorage.setItem("lastBuild", JSON.stringify(build));
 
-      // Переход в Telegram
       window.location.href = "https://t.me/borzy_s";
     }
   </script>
