@@ -144,6 +144,18 @@
     .part-item .price { color: #9a9ab5; white-space: nowrap; }
     .part-item.selected .price { color: #fff; }
 
+    /* Ошибка перед итоговой ценой */
+    .error-text {
+      color: #ff4d4d;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      margin: 12px 0;
+      display: none;
+    }
+
+    .error-text.active { display: block; }
+
     .total-box {
       background: #12121c;
       border: 1px solid #2e2e45;
@@ -198,6 +210,10 @@
     <div class="modal-content">
       <h2>Выбери комплектующие</h2>
       <div id="groups"></div>
+
+      <!-- Ошибка красным перед итоговой ценой -->
+      <div class="error-text" id="error-text"></div>
+
       <div class="total-box" id="total">Итого: 0 ₽</div>
       <div class="modal-actions">
         <button class="btn-secondary" onclick="closeBuilder()">Отмена</button>
@@ -207,7 +223,6 @@
   </div>
 
   <script>
-    // ======== ДАННЫЕ КОМПЛЕКТУЮЩИХ (цены ориентировочные, Ozon/маркетплейсы) ========
     const PARTS = {
       cpu: {
         title: "Процессор",
@@ -326,12 +341,11 @@
       }
     };
 
-    // ======== СОСТОЯНИЕ ========
     const selected = {};
-
-    // ======== РЕНДЕР ФОРМЫ ========
     const groupsEl = document.getElementById("groups");
+    const errorEl = document.getElementById("error-text");
 
+    // Рендер всех категорий
     Object.entries(PARTS).forEach(([key, group]) => {
       const wrapper = document.createElement("div");
       wrapper.className = "part-group";
@@ -374,10 +388,10 @@
 
         renderList(input.value);
         updateTotal();
+        hideError();
       });
     });
 
-    // ======== ПОДСЧЁТ СУММЫ ========
     function updateTotal() {
       let total = 0;
       Object.values(selected).forEach(p => total += p.price);
@@ -385,26 +399,37 @@
         "Итого: " + total.toLocaleString("ru-RU") + " ₽";
     }
 
-    // ======== ОТКРЫТИЕ / ЗАКРЫТИЕ ========
+    function showError(text) {
+      errorEl.textContent = text;
+      errorEl.classList.add("active");
+    }
+
+    function hideError() {
+      errorEl.classList.remove("active");
+      errorEl.textContent = "";
+    }
+
     function openBuilder() {
       document.getElementById("builderModal").classList.add("active");
       updateTotal();
+      hideError();
     }
 
     function closeBuilder() {
       document.getElementById("builderModal").classList.remove("active");
     }
 
-    // ======== ОФОРМЛЕНИЕ ========
     function submitBuild() {
       const keys = Object.keys(PARTS);
       const missing = keys.filter(k => !selected[k]);
 
       if (missing.length > 0) {
-        alert("Пожалуйста, выбери все комплектующие. Осталось: " +
+        showError("Пожалуйста, выбери все комплектующие. Осталось: " +
           missing.map(k => PARTS[k].title).join(", "));
         return;
       }
+
+      hideError();
 
       let total = 0;
       const parts = keys.map(k => {
