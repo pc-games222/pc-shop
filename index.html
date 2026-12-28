@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Магазин ПК</title>
+  <title>Создать ПК</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -12,6 +12,8 @@
       background: #12121c;
       color: #fff;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
@@ -19,84 +21,60 @@
       padding: 20px;
       text-align: center;
       border-bottom: 1px solid #2e2e45;
-      position: relative;
     }
 
     header h1 { font-size: 26px; }
     header p { color: #9a9ab5; margin-top: 6px; }
 
-    .cart-btn {
-      position: absolute;
-      right: 20px;
-      top: 20px;
-      background: #6c5ce7;
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 15px;
-      width: auto;
-    }
-
-    .cart-btn:hover { background: #5a4bd4; }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 30px 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
     }
 
-    .product {
+    /* Большая квадратная кнопка */
+    .create-btn {
+      width: min(80vmin, 520px);
+      aspect-ratio: 1 / 1;
       background: #1c1c2e;
-      border: 1px solid #2e2e45;
-      border-radius: 12px;
-      padding: 20px;
+      border: 2px solid #6c5ce7;
+      border-radius: 24px;
+      color: #fff;
+      font-size: clamp(22px, 5vmin, 40px);
+      font-weight: bold;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 0 0 rgba(108, 92, 231, 0);
     }
 
-    .product:hover { transform: translateY(-4px); }
-    .product h3 { font-size: 18px; margin-bottom: 8px; }
-
-    .product .desc {
-      color: #9a9ab5;
-      font-size: 14px;
-      margin-bottom: 14px;
-      line-height: 1.4;
+    .create-btn:hover {
+      transform: translateY(-6px) scale(1.02);
+      background: #24243a;
+      box-shadow: 0 12px 40px rgba(108, 92, 231, 0.45);
     }
 
-    .price {
-      font-size: 20px;
-      font-weight: bold;
-      color: #6c5ce7;
-      margin-bottom: 14px;
+    .create-btn .icon { font-size: clamp(48px, 12vmin, 96px); }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #6a6a85;
+      font-size: 13px;
     }
 
-    button {
-      background: #6c5ce7;
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 15px;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    button:hover { background: #5a4bd4; }
-
-    /* Модальное окно */
+    /* Модальное окно выбора комплектующих */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.75);
       align-items: center;
       justify-content: center;
       z-index: 100;
@@ -108,229 +86,214 @@
     .modal-content {
       background: #1c1c2e;
       border: 1px solid #2e2e45;
-      border-radius: 12px;
+      border-radius: 16px;
       padding: 24px;
       width: 100%;
-      max-width: 460px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
     }
 
-    .modal-content h2 { margin-bottom: 16px; }
+    .modal-content h2 { margin-bottom: 18px; font-size: 22px; }
 
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #2e2e45;
+    .part-group { margin-bottom: 18px; }
+
+    .part-group label {
+      display: block;
       font-size: 14px;
+      color: #9a9ab5;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    .cart-item .name { flex: 1; }
-    .cart-item .sum { color: #6c5ce7; font-weight: bold; margin: 0 12px; }
-
-    .cart-item .remove {
-      background: transparent;
-      color: #ff6b6b;
-      border: 1px solid #ff6b6b;
-      width: auto;
-      padding: 4px 10px;
-      font-size: 13px;
-    }
-
-    .total {
-      text-align: right;
-      font-size: 18px;
-      font-weight: bold;
-      margin: 16px 0;
-    }
-
-    .empty { color: #9a9ab5; text-align: center; padding: 20px 0; }
-
-    input, textarea {
+    select {
       width: 100%;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      padding: 12px;
       background: #12121c;
       border: 1px solid #2e2e45;
       border-radius: 8px;
       color: #fff;
       font-size: 15px;
       font-family: inherit;
+      cursor: pointer;
     }
 
-    input:focus, textarea:focus {
+    select:focus {
       outline: none;
       border-color: #6c5ce7;
     }
 
-    textarea { resize: vertical; min-height: 70px; }
-
-    .close-btn {
-      background: #2e2e45;
-      margin-top: 8px;
+    .total-box {
+      background: #12121c;
+      border: 1px solid #2e2e45;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      color: #6c5ce7;
+      margin: 18px 0;
     }
 
-    .close-btn:hover { background: #3a3a55; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
 
-    .success {
-      color: #6cff9e;
-      text-align: center;
+    .modal-actions button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
       font-size: 15px;
-      margin-top: 12px;
-      line-height: 1.5;
+      cursor: pointer;
+      font-family: inherit;
     }
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #6a6a85;
-      font-size: 13px;
-    }
+    .btn-primary { background: #6c5ce7; color: #fff; }
+    .btn-primary:hover { background: #5a4bd4; }
+
+    .btn-secondary { background: #2e2e45; color: #fff; }
+    .btn-secondary:hover { background: #3a3a55; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>🖥 Магазин ПК</h1>
-    <p>Выбери сборку и нажми «Купить»</p>
-    <button class="cart-btn" onclick="openCart()">Корзина (<span id="cart-count">0</span>)</button>
+    <h1>🖥 Собери свой ПК</h1>
+    <p>Нажми на кнопку и выбери комплектующие</p>
   </header>
 
-  <main class="container" id="products"></main>
+  <main>
+    <button class="create-btn" onclick="openBuilder()">
+      <span class="icon">🛠</span>
+      <span>Создать ПК</span>
+    </button>
+  </main>
 
-  <footer>© 2025 Магазин ПК. Все права защищены.</footer>
+  <footer>© 2025 Сборка ПК. Все права защищены.</footer>
 
-  <!-- Модальное окно корзины / заказа -->
-  <div class="modal" id="cartModal">
+  <!-- Модальное окно сборки -->
+  <div class="modal" id="builderModal">
     <div class="modal-content">
-      <h2>🛒 Корзина</h2>
-      <div id="cart-items"></div>
-      <div class="total" id="cart-total"></div>
+      <h2>Выбери комплектующие</h2>
 
-      <div id="order-form">
-        <h3 style="margin-bottom: 12px; font-size: 17px;">Оформление заказа</h3>
-        <input type="text" id="name" placeholder="Ваше имя" required>
-        <input type="tel" id="phone" placeholder="Телефон" required>
-        <textarea id="address" placeholder="Адрес доставки" required></textarea>
-        <button onclick="submitOrder()">Оформить заказ</button>
+      <div class="part-group">
+        <label>Процессор</label>
+        <select id="cpu">
+          <option value="0">— выбери процессор —</option>
+          <option value="15000" data-name="Ryzen 5 5600">Ryzen 5 5600 — 15 000 ₽</option>
+          <option value="25000" data-name="Ryzen 7 7700">Ryzen 7 7700 — 25 000 ₽</option>
+          <option value="45000" data-name="Intel Core i9-14900K">Intel Core i9-14900K — 45 000 ₽</option>
+        </select>
       </div>
 
-      <div id="success-msg" class="success" style="display:none;"></div>
-      <button class="close-btn" onclick="closeCart()">Закрыть</button>
+      <div class="part-group">
+        <label>Видеокарта</label>
+        <select id="gpu">
+          <option value="0">— выбери видеокарту —</option>
+          <option value="20000" data-name="RTX 3060">RTX 3060 — 20 000 ₽</option>
+          <option value="45000" data-name="RTX 4070">RTX 4070 — 45 000 ₽</option>
+          <option value="80000" data-name="RTX 4080 Super">RTX 4080 Super — 80 000 ₽</option>
+        </select>
+      </div>
+
+      <div class="part-group">
+        <label>Оперативная память</label>
+        <select id="ram">
+          <option value="0">— выбери ОЗУ —</option>
+          <option value="4000" data-name="16 ГБ DDR4">16 ГБ DDR4 — 4 000 ₽</option>
+          <option value="8000" data-name="32 ГБ DDR5">32 ГБ DDR5 — 8 000 ₽</option>
+          <option value="14000" data-name="64 ГБ DDR5">64 ГБ DDR5 — 14 000 ₽</option>
+        </select>
+      </div>
+
+      <div class="part-group">
+        <label>Накопитель</label>
+        <select id="storage">
+          <option value="0">— выбери память —</option>
+          <option value="5000" data-name="SSD 512 ГБ">SSD 512 ГБ — 5 000 ₽</option>
+          <option value="9000" data-name="SSD 1 ТБ">SSD 1 ТБ — 9 000 ₽</option>
+          <option value="16000" data-name="SSD 2 ТБ">SSD 2 ТБ — 16 000 ₽</option>
+        </select>
+      </div>
+
+      <div class="part-group">
+        <label>Блок питания</label>
+        <select id="psu">
+          <option value="0">— выбери БП —</option>
+          <option value="5000" data-name="650W">650W — 5 000 ₽</option>
+          <option value="8000" data-name="850W">850W — 8 000 ₽</option>
+          <option value="12000" data-name="1000W">1000W — 12 000 ₽</option>
+        </select>
+      </div>
+
+      <div class="total-box" id="total">Итого: 0 ₽</div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeBuilder()">Отмена</button>
+        <button class="btn-primary" onclick="submitBuild()">Оформить заказ</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const products = [
-      {
-        name: "Экономная сборка ПК",
-        desc: "Для учёбы и офиса: Ryzen 5, 16 ГБ ОЗУ, SSD 512 ГБ, встроенная графика",
-        price: 50000
-      },
-      {
-        name: "Премиальная сборка ПК",
-        desc: "Для игр и работы: Ryzen 7, 32 ГБ ОЗУ, RTX 4070, SSD 1 ТБ",
-        price: 150000
-      }
-    ];
+    const selects = ["cpu", "gpu", "ram", "storage", "psu"];
 
-    let cart = [];
+    function openBuilder() {
+      document.getElementById("builderModal").classList.add("active");
+      updateTotal();
+    }
 
-    const container = document.getElementById("products");
+    function closeBuilder() {
+      document.getElementById("builderModal").classList.remove("active");
+    }
 
-    products.forEach(p => {
-      const card = document.createElement("div");
-      card.className = "product";
-      card.innerHTML = `
-        <div>
-          <h3>${p.name}</h3>
-          <p class="desc">${p.desc}</p>
-        </div>
-        <div>
-          <div class="price">${p.price.toLocaleString("ru-RU")} ₽</div>
-          <button onclick="addToCart('${p.name}', ${p.price})">Купить</button>
-        </div>
-      `;
-      container.appendChild(card);
+    function updateTotal() {
+      let total = 0;
+      selects.forEach(id => {
+        total += Number(document.getElementById(id).value);
+      });
+      document.getElementById("total").textContent =
+        "Итого: " + total.toLocaleString("ru-RU") + " ₽";
+    }
+
+    // Пересчёт при любом изменении
+    selects.forEach(id => {
+      document.getElementById(id).addEventListener("change", updateTotal);
     });
 
-    function addToCart(name, price) {
-      const item = cart.find(i => i.name === name);
-      if (item) item.qty++;
-      else cart.push({ name, price, qty: 1 });
-      updateCartCount();
-      alert(`«${name}» добавлен в корзину`);
-    }
+    function submitBuild() {
+      const chosen = [];
+      let total = 0;
 
-    function updateCartCount() {
-      const count = cart.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById("cart-count").textContent = count;
-    }
+      selects.forEach(id => {
+        const sel = document.getElementById(id);
+        const val = Number(sel.value);
+        if (val === 0) {
+          chosen.push(null);
+          return;
+        }
+        const name = sel.options[sel.selectedIndex].dataset.name;
+        chosen.push(name);
+        total += val;
+      });
 
-    function openCart() {
-      renderCart();
-      document.getElementById("cartModal").classList.add("active");
-      document.getElementById("success-msg").style.display = "none";
-      document.getElementById("order-form").style.display = "block";
-    }
-
-    function closeCart() {
-      document.getElementById("cartModal").classList.remove("active");
-    }
-
-    function renderCart() {
-      const box = document.getElementById("cart-items");
-      const totalEl = document.getElementById("cart-total");
-
-      if (cart.length === 0) {
-        box.innerHTML = '<div class="empty">Корзина пуста</div>';
-        totalEl.textContent = "";
-        document.getElementById("order-form").style.display = "none";
+      if (chosen.includes(null)) {
+        alert("Пожалуйста, выбери все комплектующие.");
         return;
       }
 
-      box.innerHTML = cart.map((item, idx) => `
-        <div class="cart-item">
-          <span class="name">${item.name} × ${item.qty}</span>
-          <span class="sum">${(item.price * item.qty).toLocaleString("ru-RU")} ₽</span>
-          <button class="remove" onclick="removeItem(${idx})">✕</button>
-        </div>
-      `).join("");
+      // Сохраняем сборку (на будущее)
+      const build = {
+        id: "BUILD-" + Date.now(),
+        parts: chosen,
+        total
+      };
+      localStorage.setItem("lastBuild", JSON.stringify(build));
 
-      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      totalEl.textContent = `Итого: ${total.toLocaleString("ru-RU")} ₽`;
-      document.getElementById("order-form").style.display = "block";
-    }
-
-    function removeItem(idx) {
-      cart.splice(idx, 1);
-      updateCartCount();
-      renderCart();
-    }
-
-    function submitOrder() {
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const address = document.getElementById("address").value.trim();
-
-      if (!name || !phone || !address) {
-        alert("Пожалуйста, заполните все поля: имя, телефон и адрес.");
-        return;
-      }
-
-      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const orderId = "ORD-" + Date.now();
-
-      const order = { id: orderId, name, phone, address, total, items: [...cart] };
-      localStorage.setItem("lastOrder", JSON.stringify(order));
-
-      // Очищаем корзину
-      cart = [];
-      updateCartCount();
-
-      // Перекидываем в Telegram
+      // Переход в Telegram
       window.location.href = "https://t.me/borzy_s";
     }
   </script>
