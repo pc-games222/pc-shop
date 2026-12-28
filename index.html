@@ -14,13 +14,37 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      position: relative;
+    }
+
+    /* Фон с ПК и подсветкой + затемнение */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1920&q=80");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: brightness(0.35) saturate(1.2);
+      z-index: -2;
+    }
+
+    /* Дополнительное затемнение поверх картинки */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 20, 0.55);
+      z-index: -1;
     }
 
     header {
-      background: #1c1c2e;
+      background: rgba(28, 28, 46, 0.85);
       padding: 20px;
       text-align: center;
       border-bottom: 1px solid #2e2e45;
+      backdrop-filter: blur(6px);
     }
 
     header h1 { font-size: 26px; }
@@ -37,7 +61,7 @@
     .create-btn {
       width: min(80vmin, 520px);
       aspect-ratio: 1 / 1;
-      background: #1c1c2e;
+      background: rgba(28, 28, 46, 0.9);
       border: 2px solid #6c5ce7;
       border-radius: 24px;
       color: #fff;
@@ -50,12 +74,13 @@
       justify-content: center;
       gap: 16px;
       transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      backdrop-filter: blur(4px);
     }
 
     .create-btn:hover {
       transform: translateY(-6px) scale(1.02);
-      background: #24243a;
-      box-shadow: 0 12px 40px rgba(108, 92, 231, 0.45);
+      background: rgba(36, 36, 58, 0.95);
+      box-shadow: 0 12px 40px rgba(108, 92, 231, 0.55);
     }
 
     .create-btn .icon { font-size: clamp(48px, 12vmin, 96px); }
@@ -63,8 +88,10 @@
     footer {
       text-align: center;
       padding: 20px;
-      color: #6a6a85;
+      color: #9a9ab5;
       font-size: 13px;
+      background: rgba(28, 28, 46, 0.6);
+      backdrop-filter: blur(6px);
     }
 
     .modal {
@@ -76,12 +103,13 @@
       justify-content: center;
       z-index: 100;
       padding: 20px;
+      backdrop-filter: blur(4px);
     }
 
     .modal.active { display: flex; }
 
     .modal-content {
-      background: #1c1c2e;
+      background: rgba(28, 28, 46, 0.96);
       border: 1px solid #2e2e45;
       border-radius: 16px;
       padding: 24px;
@@ -89,6 +117,7 @@
       max-width: 600px;
       max-height: 90vh;
       overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
     }
 
     .modal-content h2 { margin-bottom: 18px; font-size: 22px; }
@@ -107,7 +136,7 @@
     .search-input {
       width: 100%;
       padding: 10px 12px;
-      background: #12121c;
+      background: rgba(18, 18, 28, 0.9);
       border: 1px solid #2e2e45;
       border-radius: 8px 8px 0 0;
       color: #fff;
@@ -126,7 +155,7 @@
       border: 1px solid #2e2e45;
       border-top: none;
       border-radius: 0 0 8px 8px;
-      background: #12121c;
+      background: rgba(18, 18, 28, 0.9);
     }
 
     .part-item {
@@ -139,12 +168,11 @@
       gap: 10px;
     }
 
-    .part-item:hover { background: #24243a; }
+    .part-item:hover { background: rgba(36, 36, 58, 0.9); }
     .part-item.selected { background: #6c5ce7; }
     .part-item .price { color: #9a9ab5; white-space: nowrap; }
     .part-item.selected .price { color: #fff; }
 
-    /* Ошибка перед итоговой ценой */
     .error-text {
       color: #ff4d4d;
       font-size: 14px;
@@ -157,7 +185,7 @@
     .error-text.active { display: block; }
 
     .total-box {
-      background: #12121c;
+      background: rgba(18, 18, 28, 0.9);
       border: 1px solid #2e2e45;
       border-radius: 8px;
       padding: 14px;
@@ -211,7 +239,6 @@
       <h2>Выбери комплектующие</h2>
       <div id="groups"></div>
 
-      <!-- Ошибка красным перед итоговой ценой -->
       <div class="error-text" id="error-text"></div>
 
       <div class="total-box" id="total">Итого: 0 ₽</div>
@@ -272,13 +299,23 @@
       ram: {
         title: "Оперативная память",
         items: [
-          { name: "8 ГБ DDR4 2666", price: 2200 },
-          { name: "16 ГБ DDR4 3200", price: 4500 },
-          { name: "32 ГБ DDR4 3600", price: 9000 },
-          { name: "16 ГБ DDR5 5200", price: 6500 },
-          { name: "32 ГБ DDR5 6000", price: 12000 },
-          { name: "64 ГБ DDR5 6000", price: 22000 },
-          { name: "128 ГБ DDR5", price: 45000 }
+          { name: "8 ГБ DDR4 3200", price: 4500 },
+          { name: "16 ГБ DDR4 3200 (2×8)", price: 8000 },
+          { name: "16 ГБ DDR4 3600 (2×8)", price: 8500 },
+          { name: "32 ГБ DDR4 3600 (2×16)", price: 15500 },
+          { name: "64 ГБ DDR4 3600 (4×16)", price: 29000 },
+
+          { name: "16 ГБ DDR5 5200", price: 22000 },
+          { name: "16 ГБ DDR5 5600", price: 23000 },
+          { name: "16 ГБ DDR5 6000", price: 24000 },
+          { name: "32 ГБ DDR5 5600 (2×16)", price: 43000 },
+          { name: "32 ГБ DDR5 6000 (2×16)", price: 45000 },
+          { name: "32 ГБ DDR5 6400 (2×16)", price: 47000 },
+          { name: "48 ГБ DDR5 6000 (2×24)", price: 63000 },
+          { name: "64 ГБ DDR5 5600 (2×32)", price: 82000 },
+          { name: "64 ГБ DDR5 6000 (2×32)", price: 85000 },
+          { name: "96 ГБ DDR5 6000 (2×48)", price: 125000 },
+          { name: "128 ГБ DDR5 5600 (4×32)", price: 165000 }
         ]
       },
       storage: {
@@ -345,7 +382,6 @@
     const groupsEl = document.getElementById("groups");
     const errorEl = document.getElementById("error-text");
 
-    // Рендер всех категорий
     Object.entries(PARTS).forEach(([key, group]) => {
       const wrapper = document.createElement("div");
       wrapper.className = "part-group";
