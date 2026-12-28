@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин ПК</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #12121c;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1c1c2e;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid #2e2e45;
+      position: relative;
+    }
+
+    header h1 { font-size: 26px; }
+    header p { color: #9a9ab5; margin-top: 6px; }
+
+    .cart-btn {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      background: #6c5ce7;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      width: auto;
+    }
+
+    .cart-btn:hover { background: #5a4bd4; }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: #1c1c2e;
+      border: 1px solid #2e2e45;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .product:hover { transform: translateY(-4px); }
+    .product h3 { font-size: 18px; margin-bottom: 8px; }
+
+    .product .desc {
+      color: #9a9ab5;
+      font-size: 14px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #6c5ce7;
+      margin-bottom: 14px;
+    }
+
+    button {
+      background: #6c5ce7;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover { background: #5a4bd4; }
+
+    /* Модальное окно */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal.active { display: flex; }
+
+    .modal-content {
+      background: #1c1c2e;
+      border: 1px solid #2e2e45;
+      border-radius: 12px;
+      padding: 24px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-content h2 { margin-bottom: 16px; }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #2e2e45;
+      font-size: 14px;
+    }
+
+    .cart-item .name { flex: 1; }
+    .cart-item .sum { color: #6c5ce7; font-weight: bold; margin: 0 12px; }
+
+    .cart-item .remove {
+      background: transparent;
+      color: #ff6b6b;
+      border: 1px solid #ff6b6b;
+      width: auto;
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 16px 0;
+    }
+
+    .empty { color: #9a9ab5; text-align: center; padding: 20px 0; }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: #12121c;
+      border: 1px solid #2e2e45;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #6c5ce7;
+    }
+
+    textarea { resize: vertical; min-height: 70px; }
+
+    .close-btn {
+      background: #2e2e45;
+      margin-top: 8px;
+    }
+
+    .close-btn:hover { background: #3a3a55; }
+
+    .success {
+      color: #6cff9e;
+      text-align: center;
+      font-size: 15px;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #6a6a85;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🖥 Магазин ПК</h1>
+    <p>Выбери сборку и нажми «Купить»</p>
+    <button class="cart-btn" onclick="openCart()">Корзина (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main class="container" id="products"></main>
+
+  <footer>© 2025 Магазин ПК. Все права защищены.</footer>
+
+  <!-- Модальное окно корзины / заказа -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <h2>🛒 Корзина</h2>
+      <div id="cart-items"></div>
+      <div class="total" id="cart-total"></div>
+
+      <div id="order-form">
+        <h3 style="margin-bottom: 12px; font-size: 17px;">Оформление заказа</h3>
+        <input type="text" id="name" placeholder="Ваше имя" required>
+        <input type="tel" id="phone" placeholder="Телефон" required>
+        <textarea id="address" placeholder="Адрес доставки" required></textarea>
+        <button onclick="submitOrder()">Оформить заказ</button>
+      </div>
+
+      <div id="success-msg" class="success" style="display:none;"></div>
+      <button class="close-btn" onclick="closeCart()">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        name: "Экономная сборка ПК",
+        desc: "Для учёбы и офиса: Ryzen 5, 16 ГБ ОЗУ, SSD 512 ГБ, встроенная графика",
+        price: 50000
+      },
+      {
+        name: "Премиальная сборка ПК",
+        desc: "Для игр и работы: Ryzen 7, 32 ГБ ОЗУ, RTX 4070, SSD 1 ТБ",
+        price: 150000
+      }
+    ];
+
+    let cart = [];
+
+    const container = document.getElementById("products");
+
+    products.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "product";
+      card.innerHTML = `
+        <div>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+        </div>
+        <div>
+          <div class="price">${p.price.toLocaleString("ru-RU")} ₽</div>
+          <button onclick="addToCart('${p.name}', ${p.price})">Купить</button>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    function addToCart(name, price) {
+      const item = cart.find(i => i.name === name);
+      if (item) item.qty++;
+      else cart.push({ name, price, qty: 1 });
+      updateCartCount();
+      alert(`«${name}» добавлен в корзину`);
+    }
+
+    function updateCartCount() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById("cartModal").classList.add("active");
+      document.getElementById("success-msg").style.display = "none";
+      document.getElementById("order-form").style.display = "block";
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").classList.remove("active");
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+
+      if (cart.length === 0) {
+        box.innerHTML = '<div class="empty">Корзина пуста</div>';
+        totalEl.textContent = "";
+        document.getElementById("order-form").style.display = "none";
+        return;
+      }
+
+      box.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <span class="name">${item.name} × ${item.qty}</span>
+          <span class="sum">${(item.price * item.qty).toLocaleString("ru-RU")} ₽</span>
+          <button class="remove" onclick="removeItem(${idx})">✕</button>
+        </div>
+      `).join("");
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      totalEl.textContent = `Итого: ${total.toLocaleString("ru-RU")} ₽`;
+      document.getElementById("order-form").style.display = "block";
+    }
+
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      updateCartCount();
+      renderCart();
+    }
+
+    function submitOrder() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+
+      if (!name || !phone || !address) {
+        alert("Пожалуйста, заполните все поля: имя, телефон и адрес.");
+        return;
+      }
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const orderId = "ORD-" + Date.now();
+
+      const order = { id: orderId, name, phone, address, total, items: [...cart] };
+      localStorage.setItem("lastOrder", JSON.stringify(order));
+
+      // Очищаем корзину
+      cart = [];
+      updateCartCount();
+
+      // Перекидываем в Telegram
+      window.location.href = "https://t.me/borzy_s";
+    }
+  </script>
+
+</body>
+</html>
