@@ -67,7 +67,6 @@
       font-size: 13px;
     }
 
-    /* Модальное окно */
     .modal {
       display: none;
       position: fixed;
@@ -195,7 +194,6 @@
 
   <footer>© 2025 Сборка ПК. Все права защищены.</footer>
 
-  <!-- Модальное окно сборки -->
   <div class="modal" id="builderModal">
     <div class="modal-content">
       <h2>Выбери комплектующие</h2>
@@ -209,90 +207,90 @@
   </div>
 
   <script>
-    // ======== ДАННЫЕ КОМПЛЕКТУЮЩИХ ========
+    // ======== ДАННЫЕ КОМПЛЕКТУЮЩИХ (цены ориентировочные, Ozon/маркетплейсы) ========
     const PARTS = {
       cpu: {
         title: "Процессор",
         items: [
-          { name: "Intel Celeron G5905", price: 3500 },
-          { name: "Intel Pentium Gold G7400", price: 7500 },
-          { name: "Intel Core i3-12100F", price: 9000 },
+          { name: "Intel Celeron G5905", price: 4000 },
+          { name: "Intel Pentium Gold G7400", price: 7000 },
+          { name: "Intel Core i3-12100F", price: 8500 },
           { name: "Intel Core i5-12400F", price: 13000 },
-          { name: "Intel Core i5-13600KF", price: 22000 },
-          { name: "Intel Core i7-13700K", price: 35000 },
-          { name: "Intel Core i9-13900K", price: 55000 },
-          { name: "Intel Core i9-14900K", price: 65000 },
+          { name: "Intel Core i5-13600KF", price: 25000 },
+          { name: "Intel Core i7-13700K", price: 42000 },
+          { name: "Intel Core i9-13900K", price: 65000 },
+          { name: "Intel Core i9-14900K", price: 75000 },
           { name: "AMD Ryzen 3 4100", price: 5000 },
-          { name: "AMD Ryzen 5 3600", price: 9000 },
-          { name: "AMD Ryzen 5 5600", price: 15000 },
-          { name: "AMD Ryzen 5 7500F", price: 16000 },
-          { name: "AMD Ryzen 7 5800X3D", price: 28000 },
-          { name: "AMD Ryzen 7 7700X", price: 30000 },
-          { name: "AMD Ryzen 7 7800X3D", price: 40000 },
-          { name: "AMD Ryzen 9 7950X", price: 60000 }
+          { name: "AMD Ryzen 5 3600", price: 8000 },
+          { name: "AMD Ryzen 5 5600", price: 12000 },
+          { name: "AMD Ryzen 5 7500F", price: 18000 },
+          { name: "AMD Ryzen 7 5800X3D", price: 35000 },
+          { name: "AMD Ryzen 7 7700X", price: 32000 },
+          { name: "AMD Ryzen 7 7800X3D", price: 45000 },
+          { name: "AMD Ryzen 9 7950X", price: 70000 }
         ]
       },
       gpu: {
         title: "Видеокарта",
         items: [
           { name: "Без видеокарты (встройка)", price: 0 },
-          { name: "GTX 1050 Ti", price: 8000 },
-          { name: "GTX 1650", price: 12000 },
-          { name: "RTX 3050", price: 20000 },
-          { name: "RTX 3060", price: 25000 },
-          { name: "RTX 3070", price: 35000 },
-          { name: "RTX 3080", price: 50000 },
-          { name: "RTX 4060", price: 35000 },
-          { name: "RTX 4060 Ti", price: 42000 },
-          { name: "RTX 4070", price: 55000 },
-          { name: "RTX 4070 Ti", price: 70000 },
-          { name: "RTX 4080 Super", price: 90000 },
-          { name: "RTX 4090", price: 150000 },
-          { name: "AMD RX 6600", price: 22000 },
-          { name: "AMD RX 6700 XT", price: 30000 },
-          { name: "AMD RX 6800 XT", price: 45000 },
-          { name: "AMD RX 7600", price: 28000 },
-          { name: "AMD RX 7800 XT", price: 55000 },
-          { name: "AMD RX 7900 XTX", price: 95000 }
+          { name: "GTX 1050 Ti", price: 12000 },
+          { name: "GTX 1650", price: 16000 },
+          { name: "RTX 3050", price: 23000 },
+          { name: "RTX 3060", price: 28000 },
+          { name: "RTX 3070", price: 40000 },
+          { name: "RTX 3080", price: 55000 },
+          { name: "RTX 4060", price: 38000 },
+          { name: "RTX 4060 Ti", price: 48000 },
+          { name: "RTX 4070", price: 60000 },
+          { name: "RTX 4070 Ti", price: 75000 },
+          { name: "RTX 4080 Super", price: 110000 },
+          { name: "RTX 4090", price: 200000 },
+          { name: "AMD RX 6600", price: 25000 },
+          { name: "AMD RX 6700 XT", price: 35000 },
+          { name: "AMD RX 6800 XT", price: 50000 },
+          { name: "AMD RX 7600", price: 30000 },
+          { name: "AMD RX 7800 XT", price: 60000 },
+          { name: "AMD RX 7900 XTX", price: 110000 }
         ]
       },
       ram: {
         title: "Оперативная память",
         items: [
-          { name: "8 ГБ DDR4 2666", price: 2000 },
-          { name: "16 ГБ DDR4 3200", price: 4000 },
-          { name: "32 ГБ DDR4 3600", price: 8000 },
-          { name: "16 ГБ DDR5 5200", price: 6000 },
-          { name: "32 ГБ DDR5 6000", price: 10000 },
-          { name: "64 ГБ DDR5 6000", price: 18000 },
-          { name: "128 ГБ DDR5", price: 35000 }
+          { name: "8 ГБ DDR4 2666", price: 2200 },
+          { name: "16 ГБ DDR4 3200", price: 4500 },
+          { name: "32 ГБ DDR4 3600", price: 9000 },
+          { name: "16 ГБ DDR5 5200", price: 6500 },
+          { name: "32 ГБ DDR5 6000", price: 12000 },
+          { name: "64 ГБ DDR5 6000", price: 22000 },
+          { name: "128 ГБ DDR5", price: 45000 }
         ]
       },
       storage: {
         title: "Накопитель (SSD/HDD)",
         items: [
-          { name: "HDD 1 ТБ", price: 4000 },
-          { name: "HDD 2 ТБ", price: 6500 },
+          { name: "HDD 1 ТБ", price: 4500 },
+          { name: "HDD 2 ТБ", price: 7000 },
           { name: "SSD 256 ГБ SATA", price: 2500 },
           { name: "SSD 512 ГБ SATA", price: 4000 },
           { name: "SSD 1 ТБ SATA", price: 7000 },
           { name: "SSD 512 ГБ NVMe", price: 5000 },
           { name: "SSD 1 ТБ NVMe", price: 9000 },
-          { name: "SSD 2 ТБ NVMe", price: 16000 },
-          { name: "SSD 4 ТБ NVMe", price: 30000 }
+          { name: "SSD 2 ТБ NVMe", price: 17000 },
+          { name: "SSD 4 ТБ NVMe", price: 35000 }
         ]
       },
       motherboard: {
         title: "Материнская плата",
         items: [
-          { name: "H610M (Intel)", price: 7000 },
-          { name: "B660M (Intel)", price: 12000 },
-          { name: "B760M (Intel)", price: 15000 },
-          { name: "Z790 (Intel)", price: 25000 },
-          { name: "A520M (AMD)", price: 7000 },
-          { name: "B550M (AMD)", price: 12000 },
-          { name: "B650M (AMD)", price: 18000 },
-          { name: "X670E (AMD)", price: 35000 }
+          { name: "H610M (Intel)", price: 8000 },
+          { name: "B660M (Intel)", price: 13000 },
+          { name: "B760M (Intel)", price: 16000 },
+          { name: "Z790 (Intel)", price: 28000 },
+          { name: "A520M (AMD)", price: 7500 },
+          { name: "B550M (AMD)", price: 13000 },
+          { name: "B650M (AMD)", price: 20000 },
+          { name: "X670E (AMD)", price: 40000 }
         ]
       },
       psu: {
@@ -304,7 +302,7 @@
           { name: "750W", price: 8000 },
           { name: "850W", price: 10000 },
           { name: "1000W", price: 14000 },
-          { name: "1200W", price: 20000 }
+          { name: "1200W", price: 22000 }
         ]
       },
       case: {
@@ -313,8 +311,8 @@
           { name: "Midi Tower базовый", price: 3000 },
           { name: "Midi Tower с подсветкой", price: 5000 },
           { name: "Full Tower", price: 8000 },
-          { name: "Mini-ITX корпус", price: 6000 },
-          { name: "Корпус с СЖО", price: 12000 }
+          { name: "Mini-ITX корпус", price: 7000 },
+          { name: "Корпус с СЖО", price: 13000 }
         ]
       },
       cooling: {
@@ -329,7 +327,7 @@
     };
 
     // ======== СОСТОЯНИЕ ========
-    const selected = {}; // ключ категории → выбранный объект
+    const selected = {};
 
     // ======== РЕНДЕР ФОРМЫ ========
     const groupsEl = document.getElementById("groups");
